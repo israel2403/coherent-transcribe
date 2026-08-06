@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coherent-transcribe"
+version = "1.0.0"
+description = "Private, offline audio/video transcription polished into coherent Word documents"
+readme = "README.md"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+  "faster-whisper==1.2.1",
+  "language-tool-python==3.4.0",
+  "python-docx==1.2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+transcribe = "transcribe_media:main"
+
+[tool.setuptools]
+py-modules = ["transcribe_media"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
