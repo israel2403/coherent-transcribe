@@ -36,6 +36,11 @@ def test_missing_input_does_not_load_models(tmp_path, capsys):
     assert "file not found" in capsys.readouterr().err
 
 
+def test_explicit_empty_arguments_still_use_cli_parser():
+    with pytest.raises(SystemExit):
+        app.main([])
+
+
 def test_cli_writes_polished_word_document(tmp_path, monkeypatch):
     source = tmp_path / "recording.m4a"
     source.write_bytes(b"test fixture")

@@ -6,17 +6,22 @@ document. Audio and transcript text stay on your computer.
 
 ## macOS installation
 
-Install Python 3.12 or 3.13 and Java. With Homebrew:
+After cloning the repository, use the one-command setup and launcher:
 
 ```bash
-brew install python@3.13 openjdk
+cd coherent-transcribe
+./run-macos.command
 ```
 
-Clone the repository and create an isolated environment:
+The launcher installs Python, Tkinter, and Java through Homebrew when needed,
+creates `.venv`, installs the Python dependencies, and opens the GUI. Later
+runs use the same command and reuse the existing environment.
+
+[Homebrew](https://brew.sh) must already be installed. If you prefer to set up
+the project manually:
 
 ```bash
-git clone https://github.com/israel2403/coherent-transcribe.git
-cd coherent-transcribe
+brew install python@3.13 python-tk@3.13 openjdk
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -27,6 +32,18 @@ The first run downloads the selected Whisper model. LanguageTool uses Java
 locally for spelling and grammar correction.
 
 ## Usage
+
+Open the graphical interface (recommended on macOS):
+
+```bash
+transcribe
+```
+
+Choose the MP4 (or another audio/video file), choose where to save the Word
+document, and click **Transcribe**. The window stays responsive while Whisper
+works. The first run may take longer because it downloads the selected model.
+
+You can also use the command line:
 
 ```bash
 transcribe recording.m4a
@@ -43,4 +60,3 @@ and repetitions, or `--no-spellcheck` if Java is unavailable.
 python -m pip install -e '.[dev]'
 pytest
 ```
-
